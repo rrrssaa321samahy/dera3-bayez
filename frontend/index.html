@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D E R A 3  B A Y E Z</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><div class="brand"><div class="logo-neon">D E R A 3&nbsp;&nbsp;B A Y E Z</div><div class="tag">نظام إدارة الموظفين والمبيعات</div></div>
+<div class="theme-toggle"><button id="themeBtn">تبديل الوضع</button></div></header>
+<main class="center"><div class="card login-card"><h2>تسجيل الدخول</h2><label>الطريقة الأساسية: ادخل الـ ID</label>
+<input id="loginId" placeholder="مثال: 2001" inputmode="numeric"><div class="row"><button id="idLogin">دخول بالـ ID</button><button id="gotoEmail" class="secondary">تسجيل دخول بالبريد</button></div>
+<hr><div id="emailLoginBox" class="hidden"><label>الدخول بالبريد الإلكتروني</label><input id="email" placeholder="email@example.com" type="email"><input id="password" placeholder="كلمة السر" type="password"><div class="row"><button id="emailLoginBtn">دخول</button><button id="signupBtn" class="secondary">تسجيل</button></div></div><div id="message" class="message"></div></div></main>
+<footer class="site-footer"><div class="left"><span class="brand-small">⚡💻</span> <span class="by">Built by</span> <strong>A7med_sama7y</strong></div><div class="right">DERA3 BAYEZ &copy; 2025</div></footer>
+<script src="app.js"></script>
+<script>const themeBtn=document.getElementById('themeBtn');function applyTheme(){document.documentElement.setAttribute('data-theme',localStorage.getItem('dera_theme')||'dark')}applyTheme();themeBtn.onclick=()=>{localStorage.setItem('dera_theme',(localStorage.getItem('dera_theme')==='light')?'dark':'light');applyTheme()};</script>
+</body></html>

@@ -1,0 +1,12 @@
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const app = express();
+app.use(cors()); app.use(bodyParser.json());
+const users = {}; const invoices = [];
+app.get('/health',(req,res)=>res.json({ok:true}));
+app.post('/api/users',(req,res)=>{ const id = req.body.shortId || ('u'+Date.now()); users[id] = { name: req.body.name||'بدون اسم', shortId:id, salary: req.body.salary||0, rows:[], bonuses:[] }; return res.json({ok:true, uid:id, user:users[id]}); });
+app.get('/api/users',(req,res)=>res.json(Object.values(users)));
+app.post('/api/invoices',(req,res)=>{ const inv = { id: 'inv_'+Date.now(), items: req.body.items||[], client: req.body.client||'', total: req.body.total||0, cashier: req.body.cashier||'' }; invoices.push(inv); return res.json({ok:true, invoice:inv}); });
+app.get('/api/invoices',(req,res)=>res.json(invoices));
+const port = process.env.PORT || 3000; app.listen(port, ()=>console.log('Server running on', port));
